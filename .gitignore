@@ -1,0 +1,13 @@
+**/bin/
+**/obj/
+.vs/
+**/node_modules/
+frontend/dist/
+.tmp-*/
+.env
+.env.*
+!.env.example
+*.user
+*.suo
+*.pdb
+*.log

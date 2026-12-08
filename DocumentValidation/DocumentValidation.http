@@ -1,0 +1,6 @@
+@DocumentValidation_HostAddress = http://localhost:5054
+
+GET {{DocumentValidation_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

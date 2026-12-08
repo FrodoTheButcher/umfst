@@ -1,0 +1,54 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: umfst-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: documentvalidation
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: REPLACE_WITH_POSTGRES_PASSWORD
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d documentvalidation"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: DocumentValidation/Dockerfile
+    container_name: umfst-api
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=documentvalidation;Username=postgres;Password=REPLACE_WITH_POSTGRES_PASSWORD;Ssl Mode=Disable
+      AzureOpenAI__Endpoint: https://foundry-umfst.openai.azure.com/
+      AzureOpenAI__ApiKey: REPLACE_WITH_AZURE_OPENAI_API_KEY
+      AzureOpenAI__EmbeddingDeployment: text-embedding-3-small
+      AzureOpenAI__ExtractionDeployment: gpt-4.1-mini
+      AzureOpenAI__ApiVersion: "2024-02-01"
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: umfst-frontend
+    restart: unless-stopped
+    ports:
+      - "5173:80"
+    depends_on:
+      - api
+
+volumes:
+  postgres_data:
+    name: umfst_postgres_data
