@@ -29,3 +29,10 @@ docker compose up --build
 
 - Frontend: http://localhost:5173
 - API: http://localhost:8080
+
+## Test dataset
+
+The synthetic compliance dataset is in `compliance_test_dataset/`. It contains
+three clients, policy PDFs, document PDFs, credentials, and expected results.
+Use each client's `policies.pdf` to store policies before validating that
+client's documents. The files are synthetic test data only.

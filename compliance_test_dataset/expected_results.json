@@ -1,0 +1,119 @@
+{
+  "northstar-it": {
+    "01_database_incident.pdf": {
+      "violated": [
+        "IT-01",
+        "IT-02"
+      ],
+      "compliant": [
+        "IT-03",
+        "IT-04"
+      ],
+      "not_applicable": [],
+      "overall": "FAIL"
+    },
+    "02_resolved_incident.pdf": {
+      "violated": [],
+      "compliant": [
+        "IT-01",
+        "IT-02",
+        "IT-03",
+        "IT-04"
+      ],
+      "not_applicable": [],
+      "overall": "PASS"
+    },
+    "03_development_incident.pdf": {
+      "violated": [
+        "IT-03",
+        "IT-04"
+      ],
+      "compliant": [],
+      "not_applicable": [
+        "IT-01",
+        "IT-02"
+      ],
+      "overall": "FAIL"
+    }
+  },
+  "blueledger-finance": {
+    "01_invoice.pdf": {
+      "violated": [
+        "FIN-01"
+      ],
+      "compliant": [
+        "FIN-02",
+        "FIN-04"
+      ],
+      "not_applicable": [
+        "FIN-03"
+      ],
+      "overall": "FAIL"
+    },
+    "02_payment_report.pdf": {
+      "violated": [
+        "FIN-03"
+      ],
+      "compliant": [
+        "FIN-01"
+      ],
+      "not_applicable": [
+        "FIN-02",
+        "FIN-04"
+      ],
+      "overall": "FAIL"
+    },
+    "03_invoice.pdf": {
+      "violated": [],
+      "compliant": [
+        "FIN-01",
+        "FIN-02",
+        "FIN-04"
+      ],
+      "not_applicable": [
+        "FIN-03"
+      ],
+      "overall": "PASS"
+    }
+  },
+  "cedar-hr": {
+    "01_interview_report.pdf": {
+      "violated": [
+        "HR-01",
+        "HR-03"
+      ],
+      "compliant": [
+        "HR-02"
+      ],
+      "not_applicable": [
+        "HR-04"
+      ],
+      "overall": "FAIL"
+    },
+    "02_employee_record.pdf": {
+      "violated": [
+        "HR-04"
+      ],
+      "compliant": [
+        "HR-01"
+      ],
+      "not_applicable": [
+        "HR-02",
+        "HR-03"
+      ],
+      "overall": "FAIL"
+    },
+    "03_interview_report.pdf": {
+      "violated": [],
+      "compliant": [
+        "HR-01",
+        "HR-02",
+        "HR-03"
+      ],
+      "not_applicable": [
+        "HR-04"
+      ],
+      "overall": "PASS"
+    }
+  }
+}
